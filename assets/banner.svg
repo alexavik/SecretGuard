@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050811" />
+      <stop offset="50%" stop-color="#0b1326" />
+      <stop offset="100%" stop-color="#111834" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="20" fill="url(#bgGrad)" />
+  <g opacity="0.16" stroke="#3b82f6" stroke-width="1">
+    <line x1="0" y1="80" x2="1200" y2="80" />
+    <line x1="0" y1="160" x2="1200" y2="160" />
+    <line x1="0" y1="240" x2="1200" y2="240" />
+    <line x1="240" y1="0" x2="240" y2="320" />
+    <line x1="480" y1="0" x2="480" y2="320" />
+    <line x1="720" y1="0" x2="720" y2="320" />
+    <line x1="960" y1="0" x2="960" y2="320" />
+  </g>
+  <!-- Shield Emblem -->
+  <path
+    d="M150 68L92 91V146C92 191 116.8 231.5 150 245C183.2 231.5 208 191 208 146V91L150 68Z"
+    fill="#0a1020"
+    stroke="url(#accentGrad)"
+    stroke-width="6"
+    stroke-linejoin="round"
+  />
+  <rect x="126" y="138" width="48" height="38" rx="8" fill="url(#accentGrad)" />
+  <path
+    d="M135 138V125C135 116.7 141.7 110 150 110C158.3 110 165 116.7 165 125V138"
+    stroke="#e2e8f0"
+    stroke-width="5.5"
+    stroke-linecap="round"
+  />
+  <circle cx="150" cy="157" r="5.5" fill="#050811" />
+  <!-- Pulse indicator -->
+  <circle cx="290" cy="108" r="6" fill="#3b82f6">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="2.2s" repeatCount="indefinite" />
+  </circle>
+  <text x="308" y="113" fill="#93c5fd" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="2">
+    LOCAL-FIRST SECRET DETECTION · VERSION 1.0.0
+  </text>
+  <text x="288" y="176" fill="#f8fafc" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="800" font-size="64">
+    SecretGuard
+  </text>
+  <text x="290" y="218" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22">
+    AI-Powered Secret Detection &amp; Repository Security Platform
+  </text>
+  <rect x="290" y="242" width="142" height="28" rx="14" fill="#1e293b" />
+  <text x="310" y="261" fill="#60a5fa" font-family="ui-monospace, monospace" font-size="13">Regex + Entropy</text>
+  <rect x="446" y="242" width="138" height="28" rx="14" fill="#1e293b" />
+  <text x="466" y="261" fill="#a78bfa" font-family="ui-monospace, monospace" font-size="13">Git History</text>
+  <rect x="598" y="242" width="166" height="28" rx="14" fill="#1e293b" />
+  <text x="618" y="261" fill="#34d399" font-family="ui-monospace, monospace" font-size="13">Strict Redaction</text>
+</svg>

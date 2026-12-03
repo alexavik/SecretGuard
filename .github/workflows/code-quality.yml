@@ -1,0 +1,45 @@
+name: Code Quality & Self-Scan
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "pnpm"
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - name: Install SecretGuard
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Validate Python syntax & packaging
+        run: |
+          python -m compileall -q secretguard
+          secretguard version
+          secretguard rules list
+      - name: Type-check frontend
+        working-directory: frontend
+        run: |
+          pnpm install --frozen-lockfile
+          ./node_modules/.bin/tsc --noEmit
+      - name: Run SecretGuard SARIF self-check
+        run: |
+          secretguard scan docs/ --no-fail-on-findings --format sarif --output secretguard-self.sarif
+          python -c "import json; d = json.load(open('secretguard-self.sarif')); assert d['version'] == '2.1.0'; assert len(d['runs'][0]['results']) == 0"

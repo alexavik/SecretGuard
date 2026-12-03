@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" width="1100" height="500" fill="none">
+  <rect width="1100" height="500" rx="18" fill="#060a14" stroke="#1e293b" stroke-width="2" />
+  <text x="48" y="52" fill="#f8fafc" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">
+    SecretGuard Architecture
+  </text>
+  <text x="48" y="76" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13">
+    Local-first detection pipeline with strict privacy redaction boundaries
+  </text>
+
+  <!-- Interfaces -->
+  <rect x="48" y="108" width="480" height="82" rx="12" fill="#0d1526" stroke="#3b82f6" stroke-opacity="0.5" />
+  <text x="72" y="138" fill="#93c5fd" font-family="Inter, sans-serif" font-size="15" font-weight="700">Typer + Rich CLI</text>
+  <text x="72" y="162" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="12">scan · report · history · rules · doctor · dashboard</text>
+
+  <rect x="572" y="108" width="480" height="82" rx="12" fill="#0d1526" stroke="#8b5cf6" stroke-opacity="0.5" />
+  <text x="596" y="138" fill="#c4b5fd" font-family="Inter, sans-serif" font-size="15" font-weight="700">React + TypeScript + Recharts Dashboard</text>
+  <text x="596" y="162" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="12">Overview · Scan Center · Findings · Repos · AI · Reports</text>
+
+  <!-- Core & API -->
+  <rect x="48" y="232" width="480" height="118" rx="12" fill="#0b1222" stroke="#1e293b" stroke-width="1.5" />
+  <text x="72" y="264" fill="#f8fafc" font-family="Inter, sans-serif" font-size="15" font-weight="700">Core Detection Engine</text>
+  <text x="72" y="290" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12">• Safe File Walker (.gitignore, binary &amp; size limits)</text>
+  <text x="72" y="310" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12">• 26 Regex Rules + Custom YAML + Shannon Entropy</text>
+  <text x="72" y="330" fill="#34d399" font-family="Inter, sans-serif" font-size="12">• Immediate Secret Masking &amp; SHA-256 Fingerprints</text>
+
+  <rect x="572" y="232" width="480" height="118" rx="12" fill="#0b1222" stroke="#1e293b" stroke-width="1.5" />
+  <text x="596" y="264" fill="#f8fafc" font-family="Inter, sans-serif" font-size="15" font-weight="700">FastAPI Backend (127.0.0.1:8000)</text>
+  <text x="596" y="290" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12">• Workspace-scoped path traversal protection</text>
+  <text x="596" y="310" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12">• Background scan manager with cancellation</text>
+  <text x="596" y="330" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12">• Serves built SPA + REST API + SARIF/HTML/JSON</text>
+
+  <!-- Bottom Row -->
+  <rect x="48" y="390" width="312" height="82" rx="12" fill="#09101d" stroke="#1e293b" />
+  <text x="70" y="420" fill="#60a5fa" font-family="Inter, sans-serif" font-size="14" font-weight="700">Git Intelligence</text>
+  <text x="70" y="444" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">Tracked · Staged · History · Hooks</text>
+
+  <rect x="394" y="390" width="312" height="82" rx="12" fill="#09101d" stroke="#1e293b" />
+  <text x="416" y="420" fill="#34d399" font-family="Inter, sans-serif" font-size="14" font-weight="700">SQLite + Reports</text>
+  <text x="416" y="444" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">7 Tables (Masked Only) · JSON/HTML/SARIF</text>
+
+  <rect x="740" y="390" width="312" height="82" rx="12" fill="#0f1326" stroke="#8b5cf6" stroke-opacity="0.45" />
+  <text x="762" y="420" fill="#c4b5fd" font-family="Inter, sans-serif" font-size="14" font-weight="700">Optional AI (Redacted Only)</text>
+  <text x="762" y="444" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">OpenAI / OpenRouter · Pydantic Verified</text>
+
+  <!-- Arrows -->
+  <path d="M288 190V232M812 190V232M528 291H572M204 350V390M550 350V390M896 350V390" stroke="#475569" stroke-width="2" />
+</svg>

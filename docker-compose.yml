@@ -1,0 +1,22 @@
+services:
+  secretguard:
+    build: .
+    container_name: secretguard
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - SECRETGUARD_HOST=0.0.0.0
+      - SECRETGUARD_PORT=8000
+      - SECRETGUARD_DB_URL=sqlite:////data/secretguard.db
+      - SECRETGUARD_WORKSPACE_ROOT=/workspace
+      - SECRETGUARD_AI_ENABLED=${SECRETGUARD_AI_ENABLED:-false}
+      - AI_PROVIDER=${AI_PROVIDER:-openai_compatible}
+      - AI_BASE_URL=${AI_BASE_URL:-https://openrouter.ai/api/v1}
+      - AI_MODEL=${AI_MODEL:-openai/gpt-4o-mini}
+      - AI_API_KEY=${AI_API_KEY:-}
+    volumes:
+      - secretguard_data:/data
+      - ${SCAN_WORKSPACE:-.}:/workspace:ro
+
+volumes:
+  secretguard_data:

@@ -1,0 +1,62 @@
+"""Generic credential, OAuth, and hardcoded password rules."""
+
+from secretguard.core.models import Confidence, Severity
+from .base import DetectionRule
+
+GENERIC_RULES = [
+    DetectionRule(
+        rule_id="SG-GEN-001",
+        name="Generic API Key Assignment",
+        description="Detects hardcoded API key assignments with high-entropy string values.",
+        pattern=r"""(?i)\b(?:api_?key|x_?api_?key|apikey)\s*[:=]\s*['"]([A-Za-z0-9_\-+/=]{16,128})['"]""",
+        secret_group=1,
+        severity=Severity.HIGH,
+        default_confidence=Confidence.MEDIUM,
+        category="generic_api_keys",
+        min_entropy=3.4,
+        remediation="Load API keys from environment variables or a secret manager rather than hardcoding them.",
+        doc_ref="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+        tags=["generic", "api_key"],
+    ),
+    DetectionRule(
+        rule_id="SG-GEN-002",
+        name="OAuth Client Secret",
+        description="Detects hardcoded OAuth client_secret assignments.",
+        pattern=r"""(?i)\b(?:oauth_?client_?secret|client_?secret|app_?secret)\s*[:=]\s*['"]([A-Za-z0-9_\-+/=.]{12,128})['"]""",
+        secret_group=1,
+        severity=Severity.HIGH,
+        default_confidence=Confidence.HIGH,
+        category="oauth_credentials",
+        min_entropy=3.2,
+        remediation="Rotate the OAuth client secret in your identity provider and inject it via environment config.",
+        doc_ref="https://oauth.net/2/",
+        tags=["oauth", "secret"],
+    ),
+    DetectionRule(
+        rule_id="SG-GEN-003",
+        name="Hardcoded Password Assignment",
+        description="Detects hardcoded password, passwd, or secret_key literals.",
+        pattern=r"""(?i)\b(?:password|passwd|pwd|secret_?key|signing_?key|jwt_?secret|webhook_?secret)\s*[:=]\s*['"]([^'"\s]{8,128})['"]""",
+        secret_group=1,
+        severity=Severity.MEDIUM,
+        default_confidence=Confidence.MEDIUM,
+        category="hardcoded_passwords",
+        min_entropy=2.8,
+        remediation="Replace hardcoded passwords or signing secrets with environment-injected secrets.",
+        doc_ref="https://cwe.mitre.org/data/definitions/798.html",
+        tags=["password", "cwe-798"],
+    ),
+    DetectionRule(
+        rule_id="SG-GEN-004",
+        name="HTTP Basic Authentication Header",
+        description="Detects hardcoded Basic authorization credentials.",
+        pattern=r"""(?i)\bAuthorization['"]?\s*[:=]\s*['"]?Basic\s+([A-Za-z0-9+/=]{12,})['"]?""",
+        secret_group=1,
+        severity=Severity.HIGH,
+        default_confidence=Confidence.HIGH,
+        category="auth_tokens",
+        remediation="Avoid hardcoding Basic auth headers; retrieve credentials securely at runtime.",
+        doc_ref="https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication",
+        tags=["http", "basic_auth"],
+    ),
+]

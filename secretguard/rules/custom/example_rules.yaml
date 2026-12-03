@@ -1,0 +1,18 @@
+# SecretGuard Custom Rules Template
+# Add your organization-specific detection rules below and set enabled: true.
+
+rules:
+  - rule_id: SG-CUSTOM-001
+    name: Internal Service Token Example
+    description: Example custom rule for an internal token prefix.
+    pattern: '\b(intsvc_[A-Za-z0-9]{24,})\b'
+    secret_group: 1
+    severity: high
+    default_confidence: high
+    category: custom_tokens
+    has_strong_prefix: true
+    remediation: Rotate the internal service token and inject it via vault/env.
+    enabled: false
+    tags:
+      - custom
+      - example
