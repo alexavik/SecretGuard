@@ -22,7 +22,7 @@ npm install -g pnpm
 ### Setup & Installation
 
 ```bash
-git clone https://github.com/Avik911/SecretGuard.git
+git clone https://github.com/alexavik/SecretGuard.git
 cd SecretGuard
 
 python3 -m venv .venv
@@ -77,7 +77,7 @@ rm -rf SecretGuard
 ### Setup & Installation
 
 ```powershell
-git clone https://github.com/Avik911/SecretGuard.git
+git clone https://github.com/alexavik/SecretGuard.git
 cd SecretGuard
 
 python -m venv .venv
@@ -139,7 +139,7 @@ sudo npm install -g pnpm
 ### Setup & Installation
 
 ```bash
-git clone https://github.com/Avik911/SecretGuard.git
+git clone https://github.com/alexavik/SecretGuard.git
 cd SecretGuard
 
 python3 -m venv .venv
