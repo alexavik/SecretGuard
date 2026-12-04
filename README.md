@@ -203,7 +203,7 @@ pkg update
 pkg install python git nodejs clang
 npm install -g pnpm
 
-git clone https://github.com/Avik911/SecretGuard.git
+git clone https://github.com/alexavik/SecretGuard.git
 cd SecretGuard
 
 python3 -m venv .venv
@@ -226,7 +226,7 @@ secretguard dashboard
 
 ```powershell
 # Ensure Python 3.11+ and Git for Windows are installed
-git clone https://github.com/Avik911/SecretGuard.git
+git clone https://github.com/alexavik/SecretGuard.git
 cd SecretGuard
 
 python -m venv .venv
@@ -249,7 +249,7 @@ secretguard dashboard
 ```bash
 # Ubuntu / Debian / Kali: sudo apt install -y python3 python3-venv python3-pip git nodejs npm
 # Fedora:                sudo dnf install -y python3 python3-pip git nodejs npm
-git clone https://github.com/Avik911/SecretGuard.git
+git clone https://github.com/alexavik/SecretGuard.git
 cd SecretGuard
 
 python3 -m venv .venv
